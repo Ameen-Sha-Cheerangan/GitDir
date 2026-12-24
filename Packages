@@ -226,3 +226,33 @@ Priority: optional
 Homepage: https://github.com/Ameen-Sha-Cheerangan/GitDir
 Description: Download specific directories from GitHub repositories at lightning speed.
 
+Package: gitdir
+Version: 1.2.2
+Architecture: arm64
+Maintainer: Ameen-Sha-Cheerangan
+Installed-Size: 2624
+Depends: git
+Filename: ./gitdir_1.2.2_linux_arm64.deb
+Size: 1112140
+MD5sum: 505283a34c8d3eec7d4f7f4d99446cd1
+SHA1: 4b1ee182af865334480a02ea5a368779ad80c713
+SHA256: b002f2ac94b3b280b8931f4794621086df1bd8f5d1f69f0b9a13d34fc5ce2f05
+Priority: optional
+Homepage: https://github.com/Ameen-Sha-Cheerangan/GitDir
+Description: Download specific directories from GitHub repositories at lightning speed.
+
+Package: gitdir
+Version: 1.2.2
+Architecture: amd64
+Maintainer: Ameen-Sha-Cheerangan
+Installed-Size: 2700
+Depends: git
+Filename: ./gitdir_1.2.2_linux_amd64.deb
+Size: 1203218
+MD5sum: 33458a9faeb00be71484b00b53373199
+SHA1: 8c054844017085038c4da3699d35179b8b7b1831
+SHA256: 60ac291c4202e4329c9467c64e53b335c88f1de271efb404b05b40b97eca26f8
+Priority: optional
+Homepage: https://github.com/Ameen-Sha-Cheerangan/GitDir
+Description: Download specific directories from GitHub repositories at lightning speed.
+
