@@ -30,7 +30,7 @@ func (r runner) resolve(ctx context.Context, cloneURL string, refPath []string) 
 	}
 	out, err := r.output(ctx, args...)
 	if err != nil {
-		return "", "", fmt.Errorf("could not read %s: %w", cloneURL, err)
+		return "", "", explainAccess(cloneURL, fmt.Errorf("could not read %s: %w", cloneURL, err))
 	}
 	refs := map[string]bool{}
 	for line := range strings.Lines(out) {

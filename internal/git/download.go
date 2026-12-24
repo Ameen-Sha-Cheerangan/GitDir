@@ -2,6 +2,7 @@
 package git
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -11,6 +12,7 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/Ameen-Sha-Cheerangan/GitDir/internal/repourl"
 )
@@ -115,7 +117,7 @@ func (r runner) download(ctx context.Context, src source, items []item) error {
 		{"fetch", r.progressFlag(), "--depth=1", "--no-tags", "--filter=blob:none", "origin", src.ref},
 	} {
 		if err := r.run(ctx, args...); err != nil {
-			return fmt.Errorf("git %s failed: %w", args[0], err)
+			return explainAccess(src.cloneURL, fmt.Errorf("git %s failed: %w", args[0], err))
 		}
 	}
 
@@ -183,19 +185,30 @@ func (r runner) progressFlag() string {
 	return "--quiet"
 }
 
-func (r runner) command(ctx context.Context, args ...string) *exec.Cmd {
+func (r runner) run(ctx context.Context, args ...string) error {
+	_, err := r.output(ctx, args...)
+	return err
+}
+
+// output runs a git command and returns its stdout. Failures are reported as
+// a *commandError.
+func (r runner) output(ctx context.Context, args ...string) (string, error) {
+	var stdout, stderr bytes.Buffer
 	cmd := exec.CommandContext(ctx, "git", args...)
 	cmd.Dir = r.dir
-	cmd.Stdin = os.Stdin // for credential prompts
-	cmd.Stderr = r.stderr
-	return cmd
-}
+	cmd.Env = append(os.Environ(), "LC_ALL=C") // explainAccess matches English messages
+	cmd.Stdin = os.Stdin                       // for credential prompts
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if r.stderr != nil {
+		cmd.Stderr = io.MultiWriter(r.stderr, &stderr)
+	}
+	// A credential helper may leave a daemon behind that holds stderr open.
+	// Do not wait for it once git itself has exited.
+	cmd.WaitDelay = 2 * time.Second
 
-func (r runner) run(ctx context.Context, args ...string) error {
-	return r.command(ctx, args...).Run()
-}
-
-func (r runner) output(ctx context.Context, args ...string) (string, error) {
-	out, err := r.command(ctx, args...).Output()
-	return string(out), err
+	if err := cmd.Run(); err != nil && !errors.Is(err, exec.ErrWaitDelay) {
+		return "", &commandError{err, stderr.String()}
+	}
+	return stdout.String(), nil
 }
