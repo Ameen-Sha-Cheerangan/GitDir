@@ -30,15 +30,32 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y dpkg-dev apt-utils
           
+          # Drop old signatures: stale ones would break apt for everyone
+          rm -f InRelease Release.gpg
+
           # Generate Packages metadata (no Ign errors!)
           dpkg-scanpackages -m . > Packages
           gzip -k -f Packages
           apt-ftparchive release . > Release
 
+      - name: Sign the repository
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "::warning::APT_GPG_PRIVATE_KEY is not set; publishing an unsigned repository"
+            exit 0
+          fi
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --batch --yes --clearsign -o InRelease Release
+          gpg --batch --yes --armor --detach-sign -o Release.gpg Release
+          gpg --batch --yes --export -o gitdir.gpg
+
       - name: Commit and Push to gh-pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add *.deb Packages Packages.gz Release
+          git add -A
           git commit -m "chore: update APT repository metadata" || exit 0
           git push origin gh-pages

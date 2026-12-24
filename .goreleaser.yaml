@@ -17,6 +17,10 @@ builds:
       - amd64
       - arm64
     main: ./main.go
+    ldflags:
+      - -s -w
+      - -X github.com/Ameen-Sha-Cheerangan/GitDir/internal/version.tag={{ .Tag }}
+      - -X github.com/Ameen-Sha-Cheerangan/GitDir/internal/version.commit={{ .ShortCommit }}
 
 archives:
   - format: tar.gz
@@ -39,6 +43,8 @@ nfpms:
     maintainer: Ameen-Sha-Cheerangan
     description: Download specific directories from GitHub repositories at lightning speed.
     license: MIT
+    dependencies:
+      - git
     formats:
       - deb
       - rpm
@@ -63,6 +69,8 @@ scoops:
     commit_author:
       name: Ameen-Sha-Cheerangan
       email: ameenshac981@gmail.com
+    depends:
+      - git
     commit_msg_template: "Scoop update for {{ .ProjectName }} version {{ .Tag }}"
     description: "Download specific directories from GitHub repositories at lightning speed."
     homepage: "https://github.com/Ameen-Sha-Cheerangan/GitDir"
