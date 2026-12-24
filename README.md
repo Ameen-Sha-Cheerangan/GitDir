@@ -77,7 +77,26 @@ gitdir https://github.com/owner/repo/tree/main/docs https://github.com/owner/rep
 - `-q, --quiet`: Only print errors.
 - `-v, --version`: Print the version.
 
-Private repositories work if Git can already access them over HTTPS. Set `NO_COLOR=1` to turn off colors.
+Set `NO_COLOR=1` to turn off colors.
+
+### Private repositories
+
+`gitdir` uses the login that Git already has on your computer. If `git clone https://...` works for a private repository, `gitdir` works for it too.
+
+For GitHub, the easiest way to log in is the [GitHub CLI](https://cli.github.com). You only need to do this once:
+
+```bash
+gh auth login
+gh auth setup-git
+```
+
+Then use `gitdir` as usual:
+
+```bash
+gitdir https://github.com/your-company/private-repo/tree/main/docs
+```
+
+For other hosts, set up a [Git credential helper](https://git-scm.com/doc/credential-helpers). `gitdir` never sees or stores your password or token itself.
 
 ## 🤝 Contributing
 
