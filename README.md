@@ -1,6 +1,6 @@
 <div align="center">
   <h1>GitDir</h1>
-  <p><b>A CLI tool to download specific subdirectories from GitHub repositories.</b></p>
+  <p><b>A CLI tool to download specific directories and files from GitHub, GitLab and Bitbucket repositories.</b></p>
   
   <p>
     <a href="https://github.com/Ameen-Sha-Cheerangan/GitDir/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Ameen-Sha-Cheerangan/GitDir" /></a>
@@ -12,16 +12,20 @@
 
 <br />
 
-`gitdir` is a Go-based CLI tool that allows you to download specific directories from GitHub repositories without cloning the entire project. It uses Git's internal `sparse-checkout` and `--filter=blob:none` functionality to minimize bandwidth and storage usage by only fetching the files you request.
+`gitdir` is a Go-based CLI tool that allows you to download specific directories and files from Git repositories without cloning the entire project. It uses Git's internal `sparse-checkout` and `--filter=blob:none` functionality to minimize bandwidth and storage usage by only fetching the files you request.
 
 ## Features
 
 - **Efficient**: Uses Git's `sparse-checkout` feature under the hood.
-- **Standalone**: Distributed as a single compiled Go binary with no external language dependencies.
+- **Simple to Install**: A single compiled Go binary. The only thing it needs is [Git](https://git-scm.com/downloads).
+- **Any Ref**: Works with branches (including names with slashes), tags and full commit SHAs.
+- **Multiple Hosts**: Supports GitHub, GitLab and Bitbucket, plus self-hosted GitHub Enterprise and GitLab.
 - **Cross-Platform**: Supports Linux, macOS, and Windows.
 - **Clear Feedback**: Provides direct terminal output and error handling during downloads.
 
 ## 📦 Installation
+
+`gitdir` requires [Git](https://git-scm.com/downloads) to be installed.
 
 ### APT (Debian/Ubuntu)
 ```bash
@@ -49,14 +53,27 @@ Grab the latest release for your OS from the [Releases Page](https://github.com/
 
 ## 🚀 Usage
 
-Simply pass the GitHub URL of the directory you want to download:
+Simply pass the URL of the directory you want to download, as copied from your browser:
 
 ```bash
 gitdir https://github.com/owner/repo/tree/main/path/to/directory
 ```
 
+It also works with single files, whole repositories, and several URLs at once:
+
+```bash
+gitdir https://github.com/owner/repo/blob/main/config.yml
+gitdir https://github.com/owner/repo
+gitdir https://github.com/owner/repo/tree/main/docs https://github.com/owner/repo/tree/main/examples -o out
+```
+
 **Options:**
-- `-o, --output <dir>`: Specify a custom output directory name. (Defaults to the name of the directory you're downloading).
+- `-o, --output <path>`: Where to save the download. Defaults to the name of the directory or file. With several URLs, this is the directory they are all placed in.
+- `-f, --force`: Write into a destination that already exists. Files with the same name are overwritten; other files are kept.
+- `-q, --quiet`: Only print errors.
+- `-v, --version`: Print the version.
+
+Private repositories work if Git can already access them over HTTPS. Set `NO_COLOR=1` to turn off colors.
 
 ## 🤝 Contributing
 
