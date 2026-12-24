@@ -29,9 +29,13 @@
 
 ### APT (Debian/Ubuntu)
 ```bash
-echo 'deb [trusted=yes] https://Ameen-Sha-Cheerangan.github.io/GitDir/ /' | sudo tee /etc/apt/sources.list.d/gitdir.list
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://Ameen-Sha-Cheerangan.github.io/GitDir/gitdir.gpg | sudo tee /etc/apt/keyrings/gitdir.gpg > /dev/null
+echo 'deb [signed-by=/etc/apt/keyrings/gitdir.gpg] https://Ameen-Sha-Cheerangan.github.io/GitDir/ /' | sudo tee /etc/apt/sources.list.d/gitdir.list
 sudo apt update && sudo apt install gitdir
 ```
+> If you installed an older version and see `Conflicting values set for option Trusted`, run `sudo rm /etc/apt/sources.list.d/gitdir.sources` and try again.
+
 ### Homebrew (macOS & Linux)
 > **⚠️ Important:** Because this is a third-party tap, Homebrew requires you to explicitly trust the repository before installing. *(Note: If this tool gains enough users, I will try submitting it to the official Homebrew Core so this extra step won't be necessary! )*
 
