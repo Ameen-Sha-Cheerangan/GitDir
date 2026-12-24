@@ -21,9 +21,8 @@
 - **Any Ref**: Works with branches (including names with slashes), tags and full commit SHAs.
 - **Multiple Hosts**: Supports GitHub, GitLab and Bitbucket, plus self-hosted GitHub Enterprise and GitLab.
 - **Cross-Platform**: Supports Linux, macOS, and Windows.
-- **Clear Feedback**: Provides direct terminal output and error handling during downloads.
 
-## 📦 Installation
+## Installation
 
 `gitdir` requires [Git](https://git-scm.com/downloads) to be installed.
 
@@ -37,7 +36,7 @@ sudo apt update && sudo apt install gitdir
 > If you installed an older version and see `Conflicting values set for option Trusted`, run `sudo rm /etc/apt/sources.list.d/gitdir.sources` and try again.
 
 ### Homebrew (macOS & Linux)
-> **⚠️ Important:** Because this is a third-party tap, Homebrew requires you to explicitly trust the repository before installing. *(Note: If this tool gains enough users, I will try submitting it to the official Homebrew Core so this extra step won't be necessary! )*
+Homebrew asks you to trust third-party taps before installing from them:
 
 ```bash
 brew tap Ameen-Sha-Cheerangan/homebrew-tap
@@ -55,7 +54,7 @@ mv ~/go/bin/GitDir ~/go/bin/gitdir
 ### Manual Download
 Grab the latest release for your OS from the [Releases Page](https://github.com/Ameen-Sha-Cheerangan/GitDir/releases/latest).
 
-## 🚀 Usage
+## Usage
 
 Simply pass the URL of the directory you want to download, as copied from your browser:
 
@@ -98,10 +97,10 @@ gitdir https://github.com/your-company/private-repo/tree/main/docs
 
 For other hosts, set up a [Git credential helper](https://git-scm.com/doc/credential-helpers). `gitdir` never sees or stores your password or token itself.
 
-## 🤝 Contributing
+## Contributing
 
 Patches, bug reports, and feature requests are always welcome! Feel free to open an issue or a pull request on this repository.
 
-## 📄 License
+## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
