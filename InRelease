@@ -1,0 +1,36 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Thu, 24 Dec 2026 18:26:25 +0000
+MD5Sum:
+ 91d509a2256b0f8de721ef72e2926f28             6830 Packages
+ a8c840f1d1c3eb2b089ef3f7e5380fbb             1745 Packages.gz
+ 992ec7154387b6c50f9448fa9e7bc8ab               38 Release
+SHA1:
+ a24ddd2eae85efa4da76dae98faec5f0aa878661             6830 Packages
+ 8cb9cfa007d0e9f482a48b7b46d7dc2512e219cd             1745 Packages.gz
+ 3ca94dc55ba203516ee524c8bca61ecb7da3e23b               38 Release
+SHA256:
+ ea0947af6604bffe694ae862c678c8d4d3662fd4c0fee4aa7fd561d81a98847a             6830 Packages
+ e55c8eba66a6f6b2613c456154d5cbcc25501d45b2cdb8d8ea635438129471d4             1745 Packages.gz
+ 0a746c14e8c7d57c6ef3aaa13691c6fb0e9f772fb0ae4caa997e4812e2e1a0b0               38 Release
+SHA512:
+ 3f903f5104bf55dd042d4865cbd68f1d9375b9fee9c32f844bf322cff4a29b9cb31a2ed4e19dc959d0dd7d107abe8dd85854a2307afa10a4e25492ba833ea221             6830 Packages
+ d7b2c72c7ef62c26a2d8578ec2325d55c5b655de1b1ab383969504a7ec07546e89d060c5455f792188d66f4c998383948c1c49ddd8685797c018eefc9dfb3015             1745 Packages.gz
+ ec5ed8877d9017846ef20c361925a23d4e30ba2c13910b2457eabd4129c421883f318947c1c04a83490f1fcce705c95579b169b054666efc354162d83052de47               38 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE9ESR1qwVVYs90zFToQl+fDIksX4FAmstY9EACgkQoQl+fDIk
+sX4e4g//U+0PnGlUzIQykXKhhR8oEl+sEC8EUOVtPXuYbXzdkoq79Oz8Byt6Fhw1
+HByxh3/F01okDJBokEAqMOEV1hS5/rKPFZlx9xDzCHusGGOiOOfAcFyOF06WV240
+Vw8c9Iss6ZoO68YlpCRecG6Pgm7/ERjFEHtzA+yyh1SVClUtlLWwOfQfJKgVidee
+mnkt7b3agMemdCHDeFuxZbV1oE0YBipvkZEsc6o1RN8uKnImo6VzW8gQ9tValuRY
+0UPYwyYj4lzAyXySmyGkY0v4iuSG660x54BJWo5iYA+CA1yz5rAITBvDgTy9rBrh
+gEYFFVKGTdDwQq4vf/quxIkZPwRHsh8oulao2ylMhODI+xGTgtM91moCKR4QJEoI
+EQ9qsdkp+GlqqvA9ipqnMnRofF1j7ezTPm9sRT0nWDTWY0yiJGSqSU1NhQoCW2tY
+pE+65DNmjQMnz5zWDndB6zJghHmGTCJcJO0Hd1gz3atdq83ZsHTChPsYrqsy1OgG
+aoR4sR/BmR4VN3m+Y6RYSE5vQeR6IMXzhtQCfCtb23lSqj3lB8BDAxQYNJwUhDPp
+N7bnPkLgA+o+hU8ig7jZUeuxtJPQW2MhG61glTcr2voRgiqhVYKIFa+MkcejM27L
+37YMdY52oneToFscILEP7nQmWL4KKghlvnlpsC2sPm64QQ8chfg=
+=xwqg
+-----END PGP SIGNATURE-----
