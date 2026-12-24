@@ -8,6 +8,7 @@
     <a href="https://go.dev/"><img alt="Go Version" src="https://img.shields.io/github/go-mod/go-version/Ameen-Sha-Cheerangan/GitDir" /></a>
     <a href="https://github.com/Ameen-Sha-Cheerangan/GitDir/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Ameen-Sha-Cheerangan/GitDir" /></a>
   </p>
+  <img alt="Downloading one folder from the VS Code repository with gitdir" src="docs/demo.gif" width="800" />
 </div>
 
 <br />
